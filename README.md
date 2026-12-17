@@ -1,4 +1,4 @@
-﻿# lite-telemetry (v0.2.0)
+# lite-telemetry (v0.2.0)
 
 Zero-dependency **Live-Ops, Retention, Funnel, and Economy Telemetry Aggregator** with adapters for **Web & Mobile** and integration schemas/snippets for **Unreal, Godot, and Unity**.
 
