@@ -1,4 +1,4 @@
-[build-system]
+﻿[build-system]
 requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
@@ -24,6 +24,8 @@ classifiers = [
 
 [project.scripts]
 lite-telemetry = "lite_telemetry.cli:main"
+lite-telemetry-server = "lite_telemetry.server:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
