@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lite-telemetry"
+version = "0.2.0"
+description = "Lightweight Live-Ops, retention, funnel, and economy telemetry aggregator for Web, Mobile, and Unreal/Godot/Unity."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "OpenSource Maintainer"}
+]
+keywords = ["gamedev", "mobile", "web", "telemetry", "analytics", "retention", "liveops", "unity", "godot", "unreal"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: Games/Entertainment",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+
+[project.scripts]
+lite-telemetry = "lite_telemetry.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

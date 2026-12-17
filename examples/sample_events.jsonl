@@ -1,0 +1,8 @@
+{"user_id": "u1", "event_name": "session_start", "timestamp": 1700000000, "props": {}}
+{"user_id": "u1", "event_name": "level_start", "timestamp": 1700000010, "props": {"step_id": "1"}}
+{"user_id": "u1", "event_name": "level_complete", "timestamp": 1700000100, "props": {"step_id": "1"}}
+{"user_id": "u1", "event_name": "currency_flow", "timestamp": 1700000105, "props": {"currency": "gold", "amount": 100}}
+{"user_id": "u1", "event_name": "session_start", "timestamp": 1700086400, "props": {}}
+{"user_id": "u1", "event_name": "currency_flow", "timestamp": 1700086500, "props": {"currency": "gold", "amount": -60}}
+{"user_id": "u2", "event_name": "session_start", "timestamp": 1700000000, "props": {}}
+{"user_id": "u2", "event_name": "level_start", "timestamp": 1700000020, "props": {"step_id": "1"}}

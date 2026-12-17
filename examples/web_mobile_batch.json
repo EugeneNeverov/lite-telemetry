@@ -1,0 +1,12 @@
+{
+  "platform": "web",
+  "app_version": "1.2.0",
+  "device_id": "browser-991",
+  "sent_at": 1700000200,
+  "events": [
+    {"user_id": "web_u1", "event_name": "session_start", "ts": 1700000000000, "properties": {"session_id": "s1"}},
+    {"user_id": "web_u1", "event_name": "level_start", "ts": 1700000015000, "properties": {"step_id": "onboarding_1"}},
+    {"user_id": "web_u1", "event_name": "level_complete", "ts": 1700000090000, "properties": {"step_id": "onboarding_1"}},
+    {"user_id": "web_u1", "event_name": "session_start", "ts": 1700086400000, "properties": {"session_id": "s2"}}
+  ]
+}
