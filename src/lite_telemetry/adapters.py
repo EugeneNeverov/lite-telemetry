@@ -15,6 +15,20 @@ class BatchPayload:
     events: List[Dict[str, Any]] = field(default_factory=list)
 
 
+def _parse_props_json(value: Any) -> Dict[str, Any]:
+    """Decodes props sent as a JSON string: Unity's JsonUtility cannot serialize dictionaries.
+
+    A malformed string is kept under "_invalid_props_json" so one bad event does not reject the batch.
+    """
+    if not value:
+        return {}
+    try:
+        parsed = json.loads(value)
+    except (TypeError, ValueError):
+        parsed = None
+    return parsed if isinstance(parsed, dict) else {"_invalid_props_json": value}
+
+
 def normalize_client_event(
     raw: Dict[str, Any],
     platform: str,
@@ -36,7 +50,12 @@ def normalize_client_event(
     if ts > 10_000_000_000:
         ts = ts // 1000
 
-    props = dict(raw.get("props") or raw.get("properties") or raw.get("payload") or {})
+    props = dict(
+        raw.get("props")
+        or raw.get("properties")
+        or raw.get("payload")
+        or _parse_props_json(raw.get("props_json"))
+    )
     props.setdefault("_platform", platform)
     props.setdefault("_app_version", app_version)
     return TelemetryEvent(user_id=user_id, event_name=event_name, timestamp=ts, props=props)

@@ -57,6 +57,28 @@ class TestLiveOpsAggregator(unittest.TestCase):
         self.assertIn("godot", contract["engines"])
         self.assertIn("unreal", contract["engines"])
 
+    def test_unity_props_json_reaches_funnel_and_economy(self):
+        def event(name, props_json):
+            return {"user_id": "u1", "event_name": name, "timestamp": 1700000000, "props_json": props_json}
+
+        agg = LiveOpsAggregator()
+        receipt = ingest_web_mobile_batch(
+            agg,
+            {
+                "platform": "unity",
+                "events": [
+                    event("level_start", '{"step_id": "1"}'),
+                    event("currency_flow", '{"currency": "gold", "amount": 25}'),
+                    event("session_start", "{}"),
+                    event("session_start", "{broken"),
+                    event("session_start", "[1]"),
+                ],
+            },
+        )
+        self.assertEqual(receipt["accepted"], 5)
+        self.assertEqual(agg.compute_funnel(["level_start:1"])[0]["unique_users"], 1)
+        self.assertEqual(agg.economy_health()["gold"]["total_sourced"], 25.0)
+
 
 if __name__ == "__main__":
     unittest.main()
