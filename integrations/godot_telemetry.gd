@@ -34,13 +34,16 @@ func _ready() -> void:
 
 ## Example: track("player-1", "level_complete", {"step_id": "1", "duration_sec": 42})
 func track(user_id: String, event_name: String, props: Dictionary = {}) -> void:
-	_queue.append(
-		{
-			"user_id": user_id,
-			"event_name": event_name,
-			"timestamp": int(Time.get_unix_time_from_system()),
-			"props": props.duplicate(true),
-		}
+	(
+		_queue
+		. append(
+			{
+				"user_id": user_id,
+				"event_name": event_name,
+				"timestamp": int(Time.get_unix_time_from_system()),
+				"props": props.duplicate(true),
+			}
+		)
 	)
 	_trim_queue()
 
@@ -52,13 +55,16 @@ func flush() -> void:
 	_in_flight = _queue
 	_queue = []
 
-	var body := JSON.stringify(
-		{
-			"platform": "godot",
-			"app_version": app_version,
-			"sent_at": int(Time.get_unix_time_from_system()),
-			"events": _in_flight,
-		}
+	var body := (
+		JSON
+		. stringify(
+			{
+				"platform": "godot",
+				"app_version": app_version,
+				"sent_at": int(Time.get_unix_time_from_system()),
+				"events": _in_flight,
+			}
+		)
 	)
 	var headers := PackedStringArray(["Content-Type: application/json"])
 	if _http.request(endpoint_url, headers, HTTPClient.METHOD_POST, body) != OK:
