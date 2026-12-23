@@ -41,5 +41,9 @@ curl http://127.0.0.1:8080/health
 curl "http://127.0.0.1:8080/report?days=1&days=3&days=7"
 ```
 
+## Author
+
+Built by [Yevgeniy Neverov](https://yevgeniyneverov.com/?utm_source=github&utm_medium=readme&utm_campaign=lite-telemetry), a fractional CPO and former co-founder and CPO of RedPad Games who helps product and game teams decide what to build next. Say hello on [LinkedIn](https://www.linkedin.com/in/yevgeniyvneverov/).
+
 ## License
 MIT
