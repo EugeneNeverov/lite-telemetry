@@ -41,5 +41,9 @@ curl http://127.0.0.1:8080/health
 curl "http://127.0.0.1:8080/report?days=1&days=3&days=7"
 ```
 
+## Support
+
+If lite-telemetry is useful to you, you can support my work on [Ko-fi](https://ko-fi.com/yevgeniy).
+
 ## License
 MIT
